@@ -11,6 +11,7 @@
     'depends': ['base', 'event'],
     'data': [
         'security/ir.model.access.csv',
+        'report/event_voucher_report.xml',
         'views/event_voucher_views.xml',
         'views/event_ticket_template.xml',
         'views/event_voucher_menu.xml',

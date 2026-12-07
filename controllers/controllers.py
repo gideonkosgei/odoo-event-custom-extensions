@@ -5,7 +5,7 @@ from werkzeug.utils import redirect  # Import redirect
 class BarcodeSearchController(http.Controller):
 
     # Update the route to accept a barcode as a URL parameter
-    @http.route('/web/barcode_search/barcode/<string:barcode>', type='http', auth='public', methods=['GET'],
+    @http.route('/web/barcode_search/barcode/<string:barcode>', type='http', auth='user', methods=['GET'],
                 website=True)
     def barcode_search(self, barcode):
         # Search for the record using the barcode

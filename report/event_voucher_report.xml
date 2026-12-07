@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="paperformat_event_voucher" model="report.paperformat">
+        <field name="name">Event Voucher (A4, 3 per page)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_report_event_voucher" model="ir.actions.report">
+        <field name="name">Voucher</field>
+        <field name="model">event.voucher</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">odoo-event-custom-extensions.report_event_voucher</field>
+        <field name="report_file">odoo-event-custom-extensions.report_event_voucher</field>
+        <field name="print_report_name">'Voucher - %s' % (object.name or object.id)</field>
+        <field name="paperformat_id" ref="paperformat_event_voucher"/>
+        <field name="binding_model_id" ref="model_event_voucher"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Tables + inline styles only: wkhtmltopdf's old WebKit has no reliable flexbox/grid. -->
+    <template id="report_event_voucher">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-foreach="docs" t-as="voucher">
+                    <t t-set="registration" t-value="voucher.registration_id"/>
+                    <t t-set="event" t-value="registration.event_id"/>
+                    <t t-set="tokens" t-value="[('FOOD', voucher.token_food), ('DRINK 1', voucher.token_drink1), ('DRINK 2', voucher.token_drink2)]"/>
+                    <div style="page-break-inside: avoid; border: 2px solid #333; border-radius: 6px; margin-bottom: 8mm; padding: 4mm 5mm; height: 80mm;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="vertical-align: top;">
+                                    <div style="font-size: 11px; letter-spacing: 2px; color: #666;">EVENT VOUCHER</div>
+                                    <div style="font-size: 22px; font-weight: bold; margin-top: 1mm;" t-out="event.name"/>
+                                    <div style="font-size: 13px; color: #444;" t-if="event"
+                                         t-out="event.date_begin" t-options="{'widget': 'datetime', 'tz_name': event.date_tz, 'hide_seconds': True}"/>
+                                    <div style="font-size: 26px; font-weight: bold; margin-top: 6mm;" t-out="voucher.name or 'Guest'"/>
+                                    <div style="font-size: 13px; color: #444;" t-out="voucher.email"/>
+                                    <div style="font-size: 11px; color: #666; margin-top: 3mm; font-family: monospace;" t-out="voucher.barcode"/>
+                                </td>
+                                <td style="width: 42mm; text-align: right; vertical-align: top;">
+                                    <img t-if="voucher.qr_code" t-att-src="image_data_uri(voucher.qr_code)" style="width: 40mm; height: 40mm;" alt="Voucher QR code"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="border-top: 2px dashed #999; margin: 3mm 0 2mm 0; font-size: 9px; color: #999; text-align: center;">✂ tear off one stub per serving</div>
+                        <table style="width: 100%; border-collapse: separate; border-spacing: 3mm 0;">
+                            <tr>
+                                <t t-foreach="tokens" t-as="token">
+                                    <td t-attf-style="width: 33%; height: 16mm; border: 2px dashed #666; border-radius: 4px; text-align: center; vertical-align: middle; #{'background-color: #eee; color: #aaa;' if token[1] else ''}">
+                                        <div style="font-size: 16px; font-weight: bold;" t-out="token[0]"/>
+                                        <div style="font-size: 10px;" t-out="'VOID (already used)' if token[1] else (voucher.name or '')"/>
+                                    </td>
+                                </t>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

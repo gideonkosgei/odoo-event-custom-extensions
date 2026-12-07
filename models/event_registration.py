@@ -30,7 +30,7 @@ class EventRegistration(models.Model):
         registration = super(EventRegistration, self).create(vals)
 
         # Automatically create a voucher for the new registration
-        self.env['event.voucher'].create({
+        self.env['event.voucher'].sudo().create({
             'registration_id': registration.id,  # Assuming attendees_id is a Many2one field linking to event.registration
             # Add any other necessary voucher fields here
         })
