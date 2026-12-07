@@ -16,6 +16,9 @@
         'views/event_ticket_template.xml',
         'views/event_voucher_menu.xml',
     ],
+    'demo': [
+        'demo/demo.xml',
+    ],
     'installable': True,
     'application': False,
 }

@@ -1,30 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <data>
-<!--
-          <record id="object0" model="event_custom_extensions.event_custom_extensions">
-            <field name="name">Object 0</field>
-            <field name="value">0</field>
-          </record>
+    <data noupdate="1">
 
-          <record id="object1" model="event_custom_extensions.event_custom_extensions">
-            <field name="name">Object 1</field>
-            <field name="value">10</field>
-          </record>
+        <!-- Demo event: ILRI Staff Party, two weeks after the demo database is created.
+             Datetimes are stored in UTC: 07:00-14:00 UTC = 10:00-17:00 Nairobi time. -->
+        <record id="event_ilri_staff_party" model="event.event">
+            <field name="name">ILRI Staff Party</field>
+            <field name="date_tz">Africa/Nairobi</field>
+            <field name="date_begin" eval="(DateTime.today() + relativedelta(days=14)).strftime('%Y-%m-%d 07:00:00')"/>
+            <field name="date_end" eval="(DateTime.today() + relativedelta(days=14)).strftime('%Y-%m-%d 14:00:00')"/>
+            <field name="event_url">https://www.ilri.org/staff-party</field>
+            <field name="seats_limited" eval="True"/>
+            <field name="seats_max">300</field>
+        </record>
 
-          <record id="object2" model="event_custom_extensions.event_custom_extensions">
-            <field name="name">Object 2</field>
-            <field name="value">20</field>
-          </record>
+        <!-- Attendees: each registration automatically gets an event.voucher -->
+        <record id="registration_ilri_staff_party_1" model="event.registration">
+            <field name="event_id" ref="event_ilri_staff_party"/>
+            <field name="name">Brian Otieno</field>
+            <field name="email">brian.otieno@example.com</field>
+        </record>
+        <record id="registration_ilri_staff_party_2" model="event.registration">
+            <field name="event_id" ref="event_ilri_staff_party"/>
+            <field name="name">Grace Wanjiru</field>
+            <field name="email">grace.wanjiru@example.com</field>
+        </record>
+        <record id="registration_ilri_staff_party_3" model="event.registration">
+            <field name="event_id" ref="event_ilri_staff_party"/>
+            <field name="name">Samuel Kiprono</field>
+            <field name="email">samuel.kiprono@example.com</field>
+        </record>
 
-          <record id="object3" model="event_custom_extensions.event_custom_extensions">
-            <field name="name">Object 3</field>
-            <field name="value">30</field>
-          </record>
-
-          <record id="object4" model="event_custom_extensions.event_custom_extensions">
-            <field name="name">Object 4</field>
-            <field name="value">40</field>
-          </record>
--->
     </data>
 </odoo>
